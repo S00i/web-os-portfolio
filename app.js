@@ -1,4 +1,4 @@
-import { initBookStage } from "./scene3d.js";
+import { initBookStage } from "./scene3d.js?v=3";
 import { SKILL_FILES } from "./skill-files.js";
 
 const ZIP_SHA256 = "74adbbc7cb3c65376a890b04dab76a3f3b8c3e6509a4af6aa30b76a535c267ca";
@@ -140,11 +140,23 @@ async function copyText(text, label) {
   showToast(label);
 }
 
-// Init 3D Book Scene
-const book = initBookStage(
-  document.getElementById("book-canvas"),
-  document.getElementById("desk-fallback")
-);
+// Init 3D Book Scene (wait briefly for bundled local fonts so CanvasTextures render razor sharp!)
+let book = { setProgress: () => {}, setReducedMotion: () => {} };
+function startBook() {
+  book = initBookStage(
+    document.getElementById("book-canvas"),
+    document.getElementById("desk-fallback")
+  );
+  updateHUD();
+}
+if (document.fonts?.ready) {
+  let started = false;
+  const go = () => { if (!started) { started = true; startBook(); } };
+  document.fonts.ready.then(go);
+  setTimeout(go, 450);
+} else {
+  startBook();
+}
 
 const heroCopy = document.getElementById("hero-copy");
 const chapterChip = document.getElementById("chapter-chip");

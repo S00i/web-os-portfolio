@@ -75,142 +75,142 @@ function makePageEdgesTexture() {
 }
 
 function makeCoverTexture() {
+  const S = 2; // 2x Retina sharp texture
   const c = document.createElement("canvas");
-  c.width = 1024;
-  c.height = 768;
+  c.width = 1024 * S;
+  c.height = 768 * S;
   const ctx = c.getContext("2d");
+  ctx.scale(S, S);
   ctx.fillStyle = "#171716";
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillRect(0, 0, 1024, 768);
 
-  // Subtle cloth sheen gradient
-  const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+  const g = ctx.createLinearGradient(0, 0, 1024, 768);
   g.addColorStop(0, "rgba(255,255,255,0.06)");
   g.addColorStop(0.55, "rgba(255,255,255,0.01)");
   g.addColorStop(1, "rgba(0,0,0,0.22)");
   ctx.fillStyle = g;
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillRect(0, 0, 1024, 768);
 
-  // Subtle vertical spine crease indentation
   const crease = ctx.createLinearGradient(58, 0, 92, 0);
   crease.addColorStop(0, "rgba(0,0,0,0.42)");
   crease.addColorStop(0.5, "rgba(255,255,255,0.07)");
   crease.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = crease;
-  ctx.fillRect(58, 0, 36, c.height);
+  ctx.fillRect(58, 0, 36, 768);
 
-  // Thin embossed brass hairline border
-  ctx.strokeStyle = "rgba(196, 162, 101, 0.28)";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(128, 76, c.width - 204, c.height - 152);
+  ctx.strokeStyle = "rgba(196, 162, 101, 0.34)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(128, 76, 1024 - 204, 768 - 152);
 
-  // Top meta
-  ctx.fillStyle = "rgba(244, 241, 234, 0.52)";
-  ctx.font = '22px "JetBrains Mono", monospace';
-  ctx.fillText("EDITION 01  ·  MIT", 168, 134);
+  ctx.fillStyle = "rgba(244, 241, 234, 0.65)";
+  ctx.font = 'bold 28px "JetBrains Mono", monospace';
+  ctx.fillText("EDITION 01 · MIT", 168, 140);
 
-  // Center main debossed title
   ctx.fillStyle = "#f4f1ea";
-  ctx.font = 'bold 124px "Outfit", sans-serif';
-  ctx.fillText("web-os", 166, 392);
+  ctx.font = 'bold 148px "Outfit", sans-serif';
+  ctx.fillText("web-os", 164, 404);
 
   ctx.fillStyle = "#c4a265";
-  ctx.fillRect(170, 426, 92, 4);
+  ctx.fillRect(168, 438, 110, 6);
 
-  ctx.fillStyle = "rgba(244, 241, 234, 0.72)";
-  ctx.font = '30px "Instrument Sans", sans-serif';
-  ctx.fillText("A routing skill for websites,", 168, 486);
-  ctx.fillText("audits, and software builds.", 168, 526);
+  ctx.fillStyle = "rgba(244, 241, 234, 0.85)";
+  ctx.font = 'bold 38px "Instrument Sans", sans-serif';
+  ctx.fillText("Skill Manual & Router", 168, 508);
 
-  // Bottom colophon
-  ctx.fillStyle = "rgba(244, 241, 234, 0.44)";
-  ctx.font = '20px "JetBrains Mono", monospace';
-  ctx.fillText("SKILL.MD  ·  73 LINES  ·  4 CLIs", 168, 636);
+  ctx.fillStyle = "rgba(244, 241, 234, 0.58)";
+  ctx.font = 'bold 24px "JetBrains Mono", monospace';
+  ctx.fillText("73 LINES · 4 CLIs", 168, 636);
 
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.generateMipmaps = false;
+  t.minFilter = THREE.LinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.anisotropy = 8;
   return t;
 }
 
 function makeInsidePageTexture({ pageNum, kicker, title, bodyLines, items, footerLeft, dark = false }) {
+  const S = 2; // 1800x1360 sharp print texture
+  const W = 900;
+  const H = 680;
   const c = document.createElement("canvas");
-  c.width = 900;
-  c.height = 680;
+  c.width = W * S;
+  c.height = H * S;
   const ctx = c.getContext("2d");
+  ctx.scale(S, S);
 
-  ctx.fillStyle = dark ? "#1a1a18" : "#f7f4ee";
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = dark ? "#161614" : "#faf7f2";
+  ctx.fillRect(0, 0, W, H);
 
-  // Inner gutter shading on left edge
-  const gutter = ctx.createLinearGradient(0, 0, 74, 0);
-  gutter.addColorStop(0, dark ? "rgba(0,0,0,0.48)" : "rgba(60,52,40,0.18)");
+  const gutter = ctx.createLinearGradient(0, 0, 56, 0);
+  gutter.addColorStop(0, dark ? "rgba(0,0,0,0.44)" : "rgba(60,52,40,0.14)");
   gutter.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = gutter;
-  ctx.fillRect(0, 0, 74, c.height);
+  ctx.fillRect(0, 0, 56, H);
 
-  const fg = dark ? "#f5f2eb" : "#131311";
-  const fgSoft = dark ? "rgba(245,242,235,0.82)" : "#3a3935";
-  const rule = dark ? "rgba(245,242,235,0.22)" : "rgba(19,19,17,0.18)";
-  const accent = "#c49a52";
+  const fg = dark ? "#ffffff" : "#0e0e0d";
+  const fgSoft = dark ? "#e5e0d5" : "#2b2a27";
+  const rule = dark ? "rgba(255,255,255,0.28)" : "rgba(14,14,13,0.22)";
+  const accent = dark ? "#dfb567" : "#9c7430";
 
-  // Kicker + page number (BIG & bold for real readability)
+  // High-contrast chapter header
   ctx.fillStyle = accent;
-  ctx.font = 'bold 28px "JetBrains Mono", monospace';
-  ctx.fillText(kicker.toUpperCase(), 66, 80);
+  ctx.font = 'bold 34px "JetBrains Mono", monospace';
+  ctx.fillText(kicker.toUpperCase(), 58, 78);
 
   ctx.fillStyle = fgSoft;
-  ctx.font = 'bold 30px "JetBrains Mono", monospace';
+  ctx.font = 'bold 36px "JetBrains Mono", monospace';
   ctx.textAlign = "right";
-  ctx.fillText(pageNum, c.width - 62, 80);
+  ctx.fillText(pageNum, W - 54, 78);
   ctx.textAlign = "left";
 
   ctx.fillStyle = rule;
-  ctx.fillRect(66, 106, c.width - 128, 3);
+  ctx.fillRect(58, 102, W - 112, 4);
 
-  // Huge Swiss poster-style chapter title
+  // Oversized ultra-bold display heading
   ctx.fillStyle = fg;
-  ctx.font = 'bold 84px "Outfit", sans-serif';
-  title.forEach((line, i) => ctx.fillText(line, 64, 212 + i * 86));
+  ctx.font = 'bold 112px "Outfit", sans-serif';
+  title.forEach((line, i) => ctx.fillText(line, 56, 226 + i * 108));
 
-  let y = 212 + title.length * 86 + 30;
+  let y = 226 + title.length * 108 + 26;
 
   if (bodyLines?.length) {
     ctx.fillStyle = fgSoft;
-    ctx.font = 'bold 34px "Instrument Sans", sans-serif';
+    ctx.font = 'bold 46px "Instrument Sans", sans-serif';
     bodyLines.forEach((line) => {
       if (!line) { y += 18; return; }
-      ctx.fillText(line, 66, y);
-      y += 46;
+      ctx.fillText(line, 58, y);
+      y += 62;
     });
-    y += 14;
   }
 
   if (items?.length) {
     items.slice(0, 4).forEach(([k, v]) => {
       ctx.fillStyle = rule;
-      ctx.fillRect(66, y - 34, c.width - 128, 2);
+      ctx.fillRect(58, y - 42, W - 112, 2.5);
       ctx.fillStyle = fg;
-      ctx.font = 'bold 30px "JetBrains Mono", monospace';
-      ctx.fillText(k, 66, y + 6);
+      ctx.font = 'bold 40px "JetBrains Mono", monospace';
+      ctx.fillText(k, 58, y + 6);
       ctx.fillStyle = fgSoft;
-      ctx.font = '28px "Instrument Sans", sans-serif';
-      ctx.fillText(v, 336, y + 6);
-      y += 66;
+      ctx.font = 'bold 36px "Instrument Sans", sans-serif';
+      ctx.fillText(v, 330, y + 6);
+      y += 78;
     });
     ctx.fillStyle = rule;
-    ctx.fillRect(66, y - 34, c.width - 128, 2);
+    ctx.fillRect(58, y - 42, W - 112, 2.5);
   }
 
-  ctx.fillStyle = fgSoft;
-  ctx.font = 'bold 22px "JetBrains Mono", monospace';
-  ctx.fillText(footerLeft || "web-os · MIT", 66, c.height - 44);
-  ctx.textAlign = "right";
-  ctx.fillText("2026", c.width - 62, c.height - 44);
-  ctx.textAlign = "left";
+  ctx.fillStyle = accent;
+  ctx.font = 'bold 26px "JetBrains Mono", monospace';
+  ctx.fillText(footerLeft || "web-os · MIT", 58, H - 38);
 
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.generateMipmaps = false;
+  t.minFilter = THREE.LinearFilter;
+  t.magFilter = THREE.LinearFilter;
+  t.anisotropy = 8;
   return t;
 }
 
@@ -278,7 +278,7 @@ export function initBookStage(canvas, fallbackEl) {
   }
 
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -583,7 +583,7 @@ export function initBookStage(canvas, fallbackEl) {
     camera.fov = asp < 0.85 ? 48 : 34;
     camera.aspect = asp;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w <= 768 ? 1.5 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
     renderer.setSize(w, h, false);
   });
 
@@ -628,21 +628,21 @@ export function initBookStage(canvas, fallbackEl) {
     const portrait = asp < 0.85;
     const targetBookX = portrait ? THREE.MathUtils.lerp(-0.92, 0.0, openAmt) : THREE.MathUtils.lerp(0.68, 0.0, openAmt);
     const targetBookZ = portrait ? THREE.MathUtils.lerp(1.05, -0.75, openAmt) : THREE.MathUtils.lerp(-0.05, -0.72, openAmt);
-    const targetScale = portrait ? THREE.MathUtils.lerp(0.76, 0.56, openAmt) : THREE.MathUtils.lerp(1.0, 0.88, openAmt);
+    const targetScale = portrait ? THREE.MathUtils.lerp(0.76, 0.7, openAmt) : THREE.MathUtils.lerp(1.0, 1.08, openAmt);
     const targetBookRotY = THREE.MathUtils.lerp(portrait ? 0.1 : 0.18, 0.015, openAmt);
     bookRoot.position.x = THREE.MathUtils.lerp(bookRoot.position.x, targetBookX, damp);
     bookRoot.position.z = THREE.MathUtils.lerp(bookRoot.position.z, targetBookZ, damp);
     bookRoot.scale.setScalar(THREE.MathUtils.lerp(bookRoot.scale.x, targetScale, damp));
     bookRoot.rotation.y = THREE.MathUtils.lerp(bookRoot.rotation.y, targetBookRotY, damp);
 
-    // 4. Camera Choreography (keeps open 3D book cleanly visible in upper viewport)
-    const zoomIn = smoothstep(0.14, 0.36, s) * (1 - 0.12 * smoothstep(0.86, 1.0, s));
+    // 4. Camera Choreography (closer overhead angle for razor-sharp open pages)
+    const zoomIn = smoothstep(0.14, 0.36, s) * (1 - 0.1 * smoothstep(0.86, 1.0, s));
     const camY = portrait
-      ? THREE.MathUtils.lerp(6.8, 5.9, zoomIn)
-      : THREE.MathUtils.lerp(5.75, 4.85, zoomIn);
+      ? THREE.MathUtils.lerp(6.8, 5.25, zoomIn)
+      : THREE.MathUtils.lerp(5.75, 4.35, zoomIn);
     const camZ = portrait
-      ? THREE.MathUtils.lerp(2.75, 1.45, zoomIn)
-      : THREE.MathUtils.lerp(2.35, 1.15, zoomIn);
+      ? THREE.MathUtils.lerp(2.75, 1.05, zoomIn)
+      : THREE.MathUtils.lerp(2.35, 0.85, zoomIn);
     const camX = (portrait ? 0.0 : THREE.MathUtils.lerp(-0.52, 0.0, openAmt)) + ptrX * (reducedMotion ? 0 : 0.16);
 
     camera.position.set(camX, camY, camZ + ptrY * (reducedMotion ? 0 : 0.1));
