@@ -5,10 +5,54 @@ const ZIP_SHA256 = "74adbbc7cb3c65376a890b04dab76a3f3b8c3e6509a4af6aa30b76a535c2
 
 const CHAPTERS = [
   { p: 0.0, label: "COVER", note: "Cover — web-os Monograph" },
-  { p: 0.28, label: "01", note: "Spread 01 — Four Tracks" },
-  { p: 0.45, label: "02", note: "Spread 02 — Ownership Matrix" },
-  { p: 0.62, label: "03", note: "Spread 03 — Stack & Compute" },
-  { p: 0.79, label: "04", note: "Spread 04 — Archive & CLIs" },
+  {
+    p: 0.28, label: "01", note: "Spread 01 — Four Tracks", dark: false,
+    title: "Four tracks matched to task size",
+    desc: "One 73-line router reads the scope first and loads only the workflow needed — never triple planning.",
+    items: [
+      ["A · Fast", "Small edits, bugfixes & quick scripts"],
+      ["B · Audit", "Client URL + budget → Bengali report"],
+      ["C · Studio", "Landing pages, portfolios & 3D sites"],
+      ["D · Full OS", "Multi-phase apps, SaaS & complex builds"],
+    ],
+    ctaLabel: "Open Track Details", ctaTab: "tracks",
+  },
+  {
+    p: 0.45, label: "02", note: "Spread 02 — Ownership Matrix", dark: true,
+    title: "One owner per engineering job",
+    desc: "Upstream skills stay separate and untouched. Safety gates fire before any destructive or production action.",
+    items: [
+      ["Protocol v3.0", "DEMO/PROD gate, legal, IP & OWASP"],
+      ["GSD", "Project state & .planning/ phases"],
+      ["Superpowers", "Brainstorming, TDD & debugging"],
+      ["Gravitas", "Read-first safety, scope & lints"],
+    ],
+    ctaLabel: "View Full Matrix", ctaTab: "ownership",
+  },
+  {
+    p: 0.62, label: "03", note: "Spread 03 — Stack & Compute", dark: false,
+    title: "Connected MCPs, fonts & GPU routing",
+    desc: "No tokens live inside the Markdown files — the host CLI connects MCPs, local assets, and off-phone compute.",
+    items: [
+      ["motionsites · 21st", "28 design tools + 8 UI component tools"],
+      ["threejs · aas-core", "17 3D guides + 442+ remote web skills"],
+      ["Local Pack", "54 OFL fonts · 2 GLB · 50 CC0 SFX"],
+      ["Compute", "Phone first → Colab T4 → Codespaces"],
+    ],
+    ctaLabel: "Browse Full Stack", ctaTab: "stack",
+  },
+  {
+    p: 0.79, label: "04", note: "Spread 04 — Archive & CLIs", dark: true,
+    title: "Download web-os-skill.zip (11.5 KB)",
+    desc: "Sanitized MIT archive shared across agy, claude, opencode, and dsh. Zero secrets, private paths, or trackers.",
+    items: [
+      ["SKILL.md", "7,001 B · master thin router"],
+      ["mode-playbooks.md", "5,903 B · tracks A–D + deploy"],
+      ["asset-registry.md", "6,126 B · tools & assets"],
+      ["README + LICENSE", "2,914 B · setup guide & MIT"],
+    ],
+    download: true, ctaLabel: "Read Source Files", ctaTab: "files",
+  },
 ];
 
 const TRACKS = {
@@ -104,8 +148,43 @@ const book = initBookStage(
 
 const heroCopy = document.getElementById("hero-copy");
 const chapterChip = document.getElementById("chapter-chip");
+const spreadCard = document.getElementById("spread-card");
 const pgStatus = document.getElementById("pg-status");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let renderedIdx = -1;
+
+function renderSpreadCard(idx) {
+  if (idx === renderedIdx) return;
+  renderedIdx = idx;
+  if (idx === 0) {
+    spreadCard.classList.remove("visible", "dark-theme");
+    return;
+  }
+  const ch = CHAPTERS[idx];
+  spreadCard.classList.toggle("dark-theme", Boolean(ch.dark));
+  spreadCard.innerHTML = `
+    <div class="sc-head">
+      <span>${ch.note}</span>
+      <span>0${idx} / 04</span>
+    </div>
+    <h2 class="sc-title">${ch.title}</h2>
+    <p class="sc-desc">${ch.desc}</p>
+    <div class="sc-grid">
+      ${ch.items.map(([k, v]) => `<div class="sc-item"><strong>${k}</strong><span>${v}</span></div>`).join("")}
+    </div>
+    <div class="sc-actions">
+      ${ch.download ? `<a class="solid-pill" href="./downloads/web-os-skill.zip" download="web-os-skill.zip" data-sc-dl>Download ZIP (11.5 KB)</a>` : ""}
+      <button type="button" class="ghost-pill" data-sc-tab="${ch.ctaTab}">${ch.ctaLabel}</button>
+    </div>
+  `;
+  spreadCard.querySelector("[data-sc-tab]")?.addEventListener("click", (e) => {
+    openDrawer(e.currentTarget.dataset.scTab);
+  });
+  spreadCard.querySelector("[data-sc-dl]")?.addEventListener("click", () => {
+    showToast("Downloading web-os-skill.zip");
+  });
+  spreadCard.classList.add("visible");
+}
 
 function getScrollY() {
   return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
@@ -134,6 +213,7 @@ function setProgressValue(s) {
   pgStatus.textContent = idx === 0 ? "COVER" : `0${idx} / 04`;
   chapterChip.textContent = CHAPTERS[idx].note;
   chapterChip.classList.toggle("visible", clamped > 0.18);
+  renderSpreadCard(idx);
 }
 
 function scrollToFrac(p) {

@@ -138,76 +138,74 @@ function makeInsidePageTexture({ pageNum, kicker, title, bodyLines, items, foote
   c.height = 680;
   const ctx = c.getContext("2d");
 
-  ctx.fillStyle = dark ? "#1d1d1b" : "#f7f4ee";
+  ctx.fillStyle = dark ? "#1a1a18" : "#f7f4ee";
   ctx.fillRect(0, 0, c.width, c.height);
 
-  // Gentle inner gutter shading on left edge
+  // Inner gutter shading on left edge
   const gutter = ctx.createLinearGradient(0, 0, 74, 0);
-  gutter.addColorStop(0, dark ? "rgba(0,0,0,0.45)" : "rgba(60,52,40,0.16)");
+  gutter.addColorStop(0, dark ? "rgba(0,0,0,0.48)" : "rgba(60,52,40,0.18)");
   gutter.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = gutter;
   ctx.fillRect(0, 0, 74, c.height);
 
-  const fg = dark ? "#f3f0e9" : "#151513";
-  const fgSoft = dark ? "rgba(243,240,233,0.72)" : "#4c4a45";
-  const rule = dark ? "rgba(243,240,233,0.16)" : "rgba(21,21,19,0.14)";
-  const accent = "#b38c4e";
+  const fg = dark ? "#f5f2eb" : "#131311";
+  const fgSoft = dark ? "rgba(245,242,235,0.82)" : "#3a3935";
+  const rule = dark ? "rgba(245,242,235,0.22)" : "rgba(19,19,17,0.18)";
+  const accent = "#c49a52";
 
-  // Kicker + page number
+  // Kicker + page number (BIG & bold for real readability)
   ctx.fillStyle = accent;
-  ctx.font = 'bold 18px "JetBrains Mono", monospace';
-  ctx.fillText(kicker.toUpperCase(), 72, 74);
+  ctx.font = 'bold 28px "JetBrains Mono", monospace';
+  ctx.fillText(kicker.toUpperCase(), 66, 80);
 
   ctx.fillStyle = fgSoft;
-  ctx.font = '18px "JetBrains Mono", monospace';
+  ctx.font = 'bold 30px "JetBrains Mono", monospace';
   ctx.textAlign = "right";
-  ctx.fillText(pageNum, c.width - 66, 74);
+  ctx.fillText(pageNum, c.width - 62, 80);
   ctx.textAlign = "left";
 
   ctx.fillStyle = rule;
-  ctx.fillRect(72, 92, c.width - 138, 2);
+  ctx.fillRect(66, 106, c.width - 128, 3);
 
-  // Title
+  // Huge Swiss poster-style chapter title
   ctx.fillStyle = fg;
-  ctx.font = 'bold 58px "Outfit", sans-serif';
-  title.forEach((line, i) => ctx.fillText(line, 70, 168 + i * 64));
+  ctx.font = 'bold 84px "Outfit", sans-serif';
+  title.forEach((line, i) => ctx.fillText(line, 64, 212 + i * 86));
 
-  let y = 168 + title.length * 64 + 18;
+  let y = 212 + title.length * 86 + 30;
 
-  // Body lines
   if (bodyLines?.length) {
     ctx.fillStyle = fgSoft;
-    ctx.font = '24px "Instrument Sans", sans-serif';
+    ctx.font = 'bold 34px "Instrument Sans", sans-serif';
     bodyLines.forEach((line) => {
-      ctx.fillText(line, 72, y);
-      y += 35;
+      if (!line) { y += 18; return; }
+      ctx.fillText(line, 66, y);
+      y += 46;
     });
-    y += 18;
+    y += 14;
   }
 
-  // Ruled list / key-value items
   if (items?.length) {
-    items.forEach(([k, v]) => {
+    items.slice(0, 4).forEach(([k, v]) => {
       ctx.fillStyle = rule;
-      ctx.fillRect(72, y - 24, c.width - 138, 1.5);
+      ctx.fillRect(66, y - 34, c.width - 128, 2);
       ctx.fillStyle = fg;
-      ctx.font = 'bold 21px "JetBrains Mono", monospace';
-      ctx.fillText(k, 72, y + 8);
+      ctx.font = 'bold 30px "JetBrains Mono", monospace';
+      ctx.fillText(k, 66, y + 6);
       ctx.fillStyle = fgSoft;
-      ctx.font = '21px "Instrument Sans", sans-serif';
-      ctx.fillText(v, 310, y + 8);
-      y += 56;
+      ctx.font = '28px "Instrument Sans", sans-serif';
+      ctx.fillText(v, 336, y + 6);
+      y += 66;
     });
     ctx.fillStyle = rule;
-    ctx.fillRect(72, y - 24, c.width - 138, 1.5);
+    ctx.fillRect(66, y - 34, c.width - 128, 2);
   }
 
-  // Footer
   ctx.fillStyle = fgSoft;
-  ctx.font = '16px "JetBrains Mono", monospace';
-  ctx.fillText(footerLeft || "web-os  ·  MIT", 72, c.height - 46);
+  ctx.font = 'bold 22px "JetBrains Mono", monospace';
+  ctx.fillText(footerLeft || "web-os · MIT", 66, c.height - 44);
   ctx.textAlign = "right";
-  ctx.fillText("2026", c.width - 66, c.height - 46);
+  ctx.fillText("2026", c.width - 62, c.height - 44);
   ctx.textAlign = "left";
 
   const t = new THREE.CanvasTexture(c);
@@ -449,128 +447,109 @@ export function initBookStage(canvas, fallbackEl) {
   frontBoard.receiveShadow = true;
   coverPivot.add(frontBoard);
 
-  // Printed Spreads (4 turning sheets -> real book reading experience!)
+  // Printed Spreads (bold poster-scale typography so pages read cleanly even at distance)
   const spreads = [
     {
       front: makeInsidePageTexture({
         pageNum: "01",
-        kicker: "Chapter 01 · Routing",
-        title: ["Four exact tracks,", "matched to scope."],
-        bodyLines: [
-          "One 73-line router reads the task size first and loads",
-          "only the workflow needed — never triple planning.",
-        ],
+        kicker: "01 · Routing",
+        title: ["4 Tracks"],
         items: [
-          ["A · Fast", "Small edits, fixes & scripts"],
-          ["B · Audit", "Client URL + budget (public GET)"],
-          ["C · Studio", "Landing pages, portfolios & 3D"],
-          ["D · Full OS", "Multi-phase apps & SaaS builds"],
+          ["Fast", "Quick edits & fixes"],
+          ["Audit", "Client URL review"],
+          ["Studio", "Portfolios & 3D"],
+          ["Full OS", "SaaS & multi-phase"],
         ],
-        footerLeft: "SKILL.MD  ·  SIZE ROUTER",
+        footerLeft: "SKILL.MD",
       }),
       back: makeInsidePageTexture({
         pageNum: "02",
-        kicker: "Inside · Notes",
-        title: ["Why I kept the", "libraries separate."],
+        kicker: "01 · Why",
+        title: ["Thin", "Router."],
         bodyLines: [
-          "Merging 100+ skills into a single giant prompt slows",
-          "every session and makes rules collide.",
-          "",
-          "web-os leaves Superpowers, GSD, Gravitas, and all",
-          "design skills untouched on disk and routes cleanly.",
+          "73 lines only.",
+          "Skills stay separate.",
+          "Zero duplicate plans.",
         ],
-        footerLeft: "ARCHITECTURE NOTE",
+        footerLeft: "WEB-OS",
         dark: true,
       }),
     },
     {
       front: makeInsidePageTexture({
         pageNum: "03",
-        kicker: "Chapter 02 · Ownership",
-        title: ["One owner per", "engineering job."],
+        kicker: "02 · Owners",
+        title: ["One Owner"],
         items: [
-          ["Protocol v3.0", "Legal, privacy, IP & OWASP"],
-          ["GSD", "Project state & .planning/"],
-          ["Superpowers", "Brainstorming, TDD & debug"],
-          ["Gravitas", "Read-first safety & lints"],
-          ["dsh → OpenCode", "Single-writer swarm routing"],
+          ["Protocol", "Legal & OWASP"],
+          ["GSD", "Phases & state"],
+          ["Superpwr", "TDD & debug"],
+          ["Gravitas", "Safety & lints"],
         ],
-        footerLeft: "ZERO DUPLICATE CEREMONY",
+        footerLeft: "NO OVERLAP",
       }),
       back: makeInsidePageTexture({
         pageNum: "04",
-        kicker: "Hard Gates",
-        title: ["Safety before", "shipping anything."],
+        kicker: "02 · Gates",
+        title: ["Safety", "First."],
         bodyLines: [
-          "Every web or app task classifies DEMO vs PRODUCTION",
-          "first. Destructive, auth, DB, and payment steps stop",
-          "for a high-stakes checkpoint.",
-          "",
-          "Outreach tools (sellbird, contra) are excluded.",
+          "DEMO vs PRODUCTION.",
+          "High-stakes checkpoint.",
+          "No outreach tools.",
         ],
-        footerLeft: "PROTOCOL V3.0  ·  SECTION 0",
+        footerLeft: "PROTOCOL V3",
         dark: true,
       }),
     },
     {
       front: makeInsidePageTexture({
         pageNum: "05",
-        kicker: "Chapter 03 · Stack",
-        title: ["Connected MCPs", "& local assets."],
+        kicker: "03 · Stack",
+        title: ["Live MCPs"],
         items: [
-          ["motionsites", "28 tools · layouts & media"],
-          ["21st", "8 tools · UI components"],
-          ["threejs-resources", "17 tools · shaders & guides"],
-          ["aas-core", "442+ remote web skills"],
-          ["Local pack", "54 OFL fonts · 50 CC0 SFX"],
+          ["motionsite", "28 design tools"],
+          ["21st", "8 UI components"],
+          ["threejs", "17 3D guides"],
+          ["aas-core", "442+ web skills"],
         ],
-        footerLeft: "ASSET-REGISTRY.MD",
+        footerLeft: "54 OFL FONTS",
       }),
       back: makeInsidePageTexture({
         pageNum: "06",
-        kicker: "Compute Routing",
-        title: ["Built for a", "low-RAM device."],
+        kicker: "03 · GPU",
+        title: ["Phone", "First."],
         bodyLines: [
-          "Light planning and edits run locally on the phone.",
-          "Heavy 3D, WebGL, and Playwright work offloads to",
-          "Google Colab T4 GPU first, with Codespaces backup.",
-          "",
-          "Every deploy confirms repo, account & visibility.",
+          "Edits stay local.",
+          "Colab T4 for 3D.",
+          "Codespaces backup.",
         ],
-        footerLeft: "PHONE-FIRST WORKFLOW",
+        footerLeft: "COMPUTE",
         dark: true,
       }),
     },
     {
       front: makeInsidePageTexture({
         pageNum: "07",
-        kicker: "Chapter 04 · Archive",
-        title: ["Portable package", "web-os-skill.zip"],
-        bodyLines: [
-          "Sanitized MIT release with personal paths, account",
-          "names, and credentials replaced by placeholders.",
-        ],
+        kicker: "04 · Zip",
+        title: ["11.5 KB"],
         items: [
-          ["SKILL.md", "7,001 B · master router"],
-          ["mode-playbooks.md", "5,903 B · tracks A–D"],
-          ["asset-registry.md", "6,126 B · tools & assets"],
-          ["README + LICENSE", "2,914 B · setup & MIT"],
+          ["SKILL.md", "7.0 KB router"],
+          ["playbooks", "5.9 KB tracks"],
+          ["registry", "6.1 KB assets"],
+          ["LICENSE", "MIT portable"],
         ],
-        footerLeft: "11.5 KB  ·  SHA-256 VERIFIED",
+        footerLeft: "SANITIZED ZIP",
       }),
       back: makeInsidePageTexture({
         pageNum: "08",
-        kicker: "Colophon",
-        title: ["Shared across", "four CLIs."],
+        kicker: "04 · CLIs",
+        title: ["4 CLIs", "Shared."],
         bodyLines: [
-          "Antigravity (agy)  ·  reads shared skills dir",
-          "Claude Code  ·  symlinked to skills root",
-          "OpenCode  ·  symlinked · backup swarm",
-          "DeepSeek Harness  ·  primary swarm (kebab-case)",
-          "",
-          "Open the index drawer below to copy or download.",
+          "agy · claude",
+          "opencode · dsh",
+          "Tap Download below.",
         ],
-        footerLeft: "WEB-OS  ·  EDITION 01",
+        footerLeft: "EDITION 01",
         dark: true,
       }),
     },
@@ -644,33 +623,33 @@ export function initBookStage(canvas, fallbackEl) {
       pg.setBend(Math.sin(f * Math.PI));
     });
 
-    // 3. Smooth Book Centering: portrait phone centers closed book BELOW hero & scales open spread to fit width!
+    // 3. Smooth Book Centering: shifts open spread UP cleanly above the readable HTML card!
     const asp = window.innerWidth / Math.max(1, window.innerHeight);
     const portrait = asp < 0.85;
     const targetBookX = portrait ? THREE.MathUtils.lerp(-0.92, 0.0, openAmt) : THREE.MathUtils.lerp(0.68, 0.0, openAmt);
-    const targetBookZ = portrait ? THREE.MathUtils.lerp(1.05, 0.12, openAmt) : -0.05;
-    const targetScale = portrait ? THREE.MathUtils.lerp(0.76, 0.52, openAmt) : 1.0;
-    const targetBookRotY = THREE.MathUtils.lerp(portrait ? 0.1 : 0.18, 0.02, openAmt);
+    const targetBookZ = portrait ? THREE.MathUtils.lerp(1.05, -0.75, openAmt) : THREE.MathUtils.lerp(-0.05, -0.72, openAmt);
+    const targetScale = portrait ? THREE.MathUtils.lerp(0.76, 0.56, openAmt) : THREE.MathUtils.lerp(1.0, 0.88, openAmt);
+    const targetBookRotY = THREE.MathUtils.lerp(portrait ? 0.1 : 0.18, 0.015, openAmt);
     bookRoot.position.x = THREE.MathUtils.lerp(bookRoot.position.x, targetBookX, damp);
     bookRoot.position.z = THREE.MathUtils.lerp(bookRoot.position.z, targetBookZ, damp);
     bookRoot.scale.setScalar(THREE.MathUtils.lerp(bookRoot.scale.x, targetScale, damp));
     bookRoot.rotation.y = THREE.MathUtils.lerp(bookRoot.rotation.y, targetBookRotY, damp);
 
-    // 4. Camera Choreography (fits full open 2-page spread on narrow phones cleanly)
-    const zoomIn = smoothstep(0.14, 0.36, s) * (1 - 0.18 * smoothstep(0.86, 1.0, s));
+    // 4. Camera Choreography (keeps open 3D book cleanly visible in upper viewport)
+    const zoomIn = smoothstep(0.14, 0.36, s) * (1 - 0.12 * smoothstep(0.86, 1.0, s));
     const camY = portrait
-      ? THREE.MathUtils.lerp(6.8, 6.2, zoomIn)
-      : THREE.MathUtils.lerp(5.75, 4.55, zoomIn);
+      ? THREE.MathUtils.lerp(6.8, 5.9, zoomIn)
+      : THREE.MathUtils.lerp(5.75, 4.85, zoomIn);
     const camZ = portrait
-      ? THREE.MathUtils.lerp(2.75, 2.05, zoomIn)
-      : THREE.MathUtils.lerp(2.35, 1.55, zoomIn);
-    const camX = (portrait ? 0.0 : THREE.MathUtils.lerp(-0.52, 0.0, openAmt)) + ptrX * (reducedMotion ? 0 : 0.18);
+      ? THREE.MathUtils.lerp(2.75, 1.45, zoomIn)
+      : THREE.MathUtils.lerp(2.35, 1.15, zoomIn);
+    const camX = (portrait ? 0.0 : THREE.MathUtils.lerp(-0.52, 0.0, openAmt)) + ptrX * (reducedMotion ? 0 : 0.16);
 
-    camera.position.set(camX, camY, camZ + ptrY * (reducedMotion ? 0 : 0.12));
+    camera.position.set(camX, camY, camZ + ptrY * (reducedMotion ? 0 : 0.1));
     camera.lookAt(
       portrait ? 0.0 : THREE.MathUtils.lerp(0.45, 0.0, openAmt),
       0.06,
-      portrait ? THREE.MathUtils.lerp(0.28, 0.05, openAmt) : THREE.MathUtils.lerp(0.08, -0.04, openAmt)
+      portrait ? THREE.MathUtils.lerp(0.28, -0.02, openAmt) : THREE.MathUtils.lerp(0.08, -0.25, openAmt)
     );
 
     renderer.render(scene, camera);
