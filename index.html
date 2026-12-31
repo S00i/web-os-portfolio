@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>web-os — Interactive 3D Skill Manual</title>
+  <meta name="description" content="A scroll-to-open 3D hardcover monograph introducing web-os, a 73-line routing skill for websites, audits, and software builds, with sanitized downloadable ZIP." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self';" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#open-index-btn">Skip to index and download</a>
+
+  <canvas id="book-canvas" aria-label="Interactive 3D hardcover web-os manual resting on a studio desk"></canvas>
+  <div id="desk-fallback" class="desk-fallback" aria-hidden="true">
+    <div class="fb-book">
+      <div style="font-family:var(--font-mono);font-size:0.72rem;opacity:0.6;">EDITION 01 · MIT</div>
+      <div style="font-family:var(--font-display);font-size:2.4rem;font-weight:700;">web-os</div>
+      <div style="font-family:var(--font-mono);font-size:0.72rem;color:#c4a265;">SKILL.MD · 73 LINES</div>
+    </div>
+  </div>
+
+  <!-- Scroll Runway -->
+  <div class="runway" aria-hidden="true"></div>
+
+  <!-- Fixed Editorial Stage -->
+  <header class="topbar">
+    <button type="button" id="home-btn" class="wordmark">web-os</button>
+    <div class="top-right">
+      <button type="button" id="open-index-btn" class="ghost-pill" data-open-drawer="tracks">Index &amp; Files</button>
+      <a class="solid-pill" href="./downloads/web-os-skill.zip" download="web-os-skill.zip" data-dl>ZIP · 11.5 KB</a>
+    </div>
+  </header>
+
+  <div id="chapter-chip" class="chapter-chip" aria-live="polite">Cover — web-os Monograph</div>
+
+  <div class="hud">
+    <section id="hero-copy" class="hero-copy" aria-label="Introduction">
+      <div class="hero-kicker">Interactive Skill Manual</div>
+      <h1 class="hero-title">
+        web-os
+        <span>manual.</span>
+      </h1>
+      <p class="hero-desc">
+        Four spreads detailing a 73-line router that coordinates Protocol v3.0, Superpowers, GSD, Gravitas, and local web tools.
+      </p>
+      <button type="button" id="open-book-btn" class="scroll-cue">
+        <span class="mouse-icon" aria-hidden="true"></span>
+        <span>Tap, swipe, or scroll to open</span>
+      </button>
+    </section>
+  </div>
+
+  <!-- Calm Bottom Navigation -->
+  <div class="bottombar">
+    <span class="b-meta">Portfolio edition · MIT</span>
+    <div class="b-controls" role="group" aria-label="Book page controls">
+      <button type="button" id="prev-pg" class="pg-btn" aria-label="Previous page">&larr;</button>
+      <span id="pg-status" class="pg-status">COVER</span>
+      <button type="button" id="next-pg" class="pg-btn" aria-label="Next page">&rarr;</button>
+      <button type="button" class="pg-btn active" data-open-drawer="download">Download</button>
+    </div>
+    <span class="b-meta">2026</span>
+  </div>
+
+  <!-- Slide-Up Archival Index & Files Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <section id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="web-os index, source files, and download" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title">web-os Index &amp; Archive</h2>
+        <div class="drawer-sub">Sanitized portable skill · Zero trackers · Zero external CDNs</div>
+      </div>
+      <button type="button" id="close-drawer" class="ghost-pill">Close</button>
+    </div>
+
+    <div class="d-tabs" role="tablist" aria-label="Drawer sections">
+      <button type="button" class="d-tab active" role="tab" aria-selected="true" data-tab="tracks">Tracks</button>
+      <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="ownership">Ownership</button>
+      <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="stack">Stack &amp; MCPs</button>
+      <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="files">Read Files</button>
+      <button type="button" class="d-tab" role="tab" aria-selected="false" data-tab="download">Download ZIP</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tracks -->
+      <div id="panel-tracks" class="panel active">
+        <div class="sub-pills">
+          <button type="button" class="sub-pill" data-track="fast">A · Fast</button>
+          <button type="button" class="sub-pill" data-track="audit">B · Audit</button>
+          <button type="button" class="sub-pill active" data-track="studio">C · Studio</button>
+          <button type="button" class="sub-pill" data-track="fullos">D · Full OS</button>
+        </div>
+        <div id="track-view" class="two-col"></div>
+      </div>
+
+      <!-- Ownership -->
+      <div id="panel-ownership" class="panel">
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Concern</th>
+                <th scope="col">Single Owner</th>
+                <th scope="col">Avoided Duplication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Legal, privacy, cookies, IP, OWASP, handover</td><td>WEBSITE_APP_PROTOCOL_V3.md</td><td>Ad-hoc compliance guesses</td></tr>
+              <tr><td>Project state &amp; roadmaps (<code>.planning/</code>)</td><td>GSD</td><td>Duplicate Superpowers plans</td></tr>
+              <tr><td>Brainstorming, TDD &amp; root-cause debugging</td><td>Superpowers</td><td>Guessing fixes without repro</td></tr>
+              <tr><td>Read-before-edit, scope &amp; language checks</td><td>Gravitas (+ highstakes)</td><td>Exact-retrying failed commands</td></tr>
+              <tr><td>Palette, typography, layouts &amp; 3D references</td><td>Web Studio + MCPs</td><td>Unresearched default layouts</td></tr>
+              <tr><td>Multi-agent build / audit workers</td><td>dsh → OpenCode backup</td><td>Multiple concurrent writers</td></tr>
+              <tr><td>Final completion claim</td><td>Fresh file / command proof</td><td>Trusting summaries blindly</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stack & MCPs -->
+      <div id="panel-stack" class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <div class="sub-pills" style="margin:0;">
+            <button type="button" class="sub-pill active" data-cat="All">All</button>
+            <button type="button" class="sub-pill" data-cat="MCPs">MCPs</button>
+            <button type="button" class="sub-pill" data-cat="Skills">Skills</button>
+            <button type="button" class="sub-pill" data-cat="Assets">Assets</button>
+            <button type="button" class="sub-pill" data-cat="Infra">Infra</button>
+          </div>
+          <input id="stack-search" class="search-box" type="search" placeholder="Filter by name…" aria-label="Filter stack items" />
+        </div>
+        <div id="stack-list" class="stack-list"></div>
+        <p style="font-size:0.78rem;color:var(--ink-muted);margin:14px 0 0;">
+          Excluded intentionally: <code>sellbird</code> and <code>contra</code>. Supported CLIs: <code>agy</code>, <code>claude</code>, <code>opencode</code>, <code>dsh</code>.
+        </p>
+      </div>
+
+      <!-- Read Files -->
+      <div id="panel-files" class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+          <div class="sub-pills" style="margin:0;">
+            <button type="button" class="sub-pill active" data-file="SKILL.md">SKILL.md</button>
+            <button type="button" class="sub-pill" data-file="references/mode-playbooks.md">mode-playbooks.md</button>
+            <button type="button" class="sub-pill" data-file="references/asset-registry.md">asset-registry.md</button>
+            <button type="button" class="sub-pill" data-file="README.md">README.md</button>
+            <button type="button" class="sub-pill" data-file="LICENSE">LICENSE</button>
+          </div>
+          <button type="button" id="copy-file" class="sub-pill">Copy file</button>
+        </div>
+        <pre id="code-pane" class="code-pane" tabindex="0"></pre>
+      </div>
+
+      <!-- Download -->
+      <div id="panel-download" class="panel">
+        <div class="two-col">
+          <div class="card">
+            <h3>web-os-skill.zip (11.5 KB)</h3>
+            <p>
+              Sanitized portable release. Personal paths, account IDs, codespace IDs, and credentials are replaced with <code>&lt;YOUR_*&gt;</code> placeholders.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="solid-pill" href="./downloads/web-os-skill.zip" download="web-os-skill.zip" data-dl>Download ZIP</a>
+              <button type="button" id="copy-cmd" class="ghost-pill">Copy symlink commands</button>
+            </div>
+            <div class="hash-box">
+              <span><strong>SHA-256:</strong> 74adbbc7cb3c65376a890b04dab76a3f3b8c3e6509a4af6aa30b76a535c267ca</span>
+              <button type="button" id="copy-hash" class="sub-pill">Copy</button>
+            </div>
+            <pre id="cmd-pre" class="cmd-pre">unzip web-os-skill.zip -d ~/.gemini/config/skills/
+ln -sfn ~/.gemini/config/skills/web-os ~/.claude/skills/web-os
+ln -sfn ~/.gemini/config/skills/web-os ~/.config/opencode/skills/web-os
+ln -sfn ~/.gemini/config/skills/web-os ~/.dsh/skills/web-os</pre>
+          </div>
+          <div class="card" style="font-family:var(--font-mono);font-size:0.78rem;line-height:1.9;color:var(--ink-soft);">
+            <h3 style="font-family:var(--font-display);">Archive Tree (11,759 B)</h3>
+            <div><strong>web-os-skill.zip</strong></div>
+            <div>├── web-os/</div>
+            <div>│   ├── SKILL.md (7,001 B)</div>
+            <div>│   ├── README.md (1,840 B)</div>
+            <div>│   ├── LICENSE (1,074 B · MIT)</div>
+            <div>│   └── references/</div>
+            <div>│       ├── asset-registry.md (6,126 B)</div>
+            <div>│       └── mode-playbooks.md (5,903 B)</div>
+            <p style="font-family:var(--font-body);font-size:0.8rem;color:var(--ink-muted);margin:12px 0 0;">
+              No API keys, tokens, emails, cookies, trackers, or external CDNs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <span>Static personal skill showcase · Three.js &amp; fonts bundled locally.</span>
+        <span>
+          <a href="./ASSET_REGISTER.md">ASSET_REGISTER.md</a>
+          <a href="./COMPLIANCE_REPORT.md">COMPLIANCE_REPORT.md</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
